@@ -1,0 +1,7 @@
+# Replace with your real DNS name and use a protected environment file for Python.
+chat.example.com {
+    request_body {
+        max_size 21MB
+    }
+    reverse_proxy 127.0.0.1:5001
+}
