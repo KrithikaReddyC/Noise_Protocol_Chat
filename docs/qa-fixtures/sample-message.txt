@@ -1,0 +1,3 @@
+CAPSTONE-QA-7319
+This is synthetic test content for Noise.
+The downloaded copy should match this file exactly.

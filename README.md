@@ -1,242 +1,102 @@
-# Noise Protocol Secure Chat Application
+# Noise Prism
 
-A secure chat application that implements the Noise Protocol Framework to provide end-to-end encryption for messages and file transfers.
+A capstone collaboration app with browser-encrypted private rooms, QR invitations, shared files, accessible themes, encrypted key portability, bounded offline work, and reproducible Noise transport experiments.
 
-## What is This Project?
+**New private rooms created in the UI use end-to-end encryption:** browsers encrypt message bodies, edit versions, reactions, filenames, and file bytes with room keys that are never sent to Flask. Existing rooms and public rooms remain clearly labelled **server-readable**. Room names, membership, senders, timestamps, and sizes remain visible. The separate standard Noise XX hop protects Python-to-relay transport. Public browser traffic requires HTTPS. [Encryption contract and limitations](docs/E2EE_API.md).
 
-This project is a complete chat application that demonstrates how the Noise Protocol works in a real application. It includes:
+## Run locally
 
-- A secure chat server that manages multiple client connections
-- A command-line client for basic chatting
-- A web interface with additional features like file sharing
-- Security testing tools to verify the implementation
-- Performance comparison with other security protocols
+Use Python 3.11+ and Node.js 24 (minimum 22.12). The updated application is on **`feature/capstone-secure-workspace`**; [clone that branch](LOCAL_SETUP.md#get-this-review-branch) before running these commands.
 
-My implementation focuses on making secure communication accessible and understandable, while providing a practical example of modern cryptography.
-
-## Features
-
-- **Secure Messaging**: End-to-end encrypted chat using the Noise Protocol
-- **Multiple Chat Rooms**: Create and join different chat rooms
-- **File Transfers**: Send and receive encrypted files
-- **Web Interface**: Easy-to-use browser-based chat client
-- **Command-Line Interface**: Lightweight text-based client
-- **Security Testing**: Built-in tools to verify protocol implementation
-- **Performance Analysis**: Compare Noise Protocol with TLS 1.3 and unencrypted communication
-
-## Getting Started
-
-### Requirements
-
-- Python 3.7 or newer
-- A modern web browser for the web interface
-
-### Installation
-
-1. **Clone or download the project**
-
-2. **Set up a virtual environment (recommended)**
-   ```bash
-   # Create virtual environment
-   python -m venv venv
-   
-   # Activate on Windows
-   venv\Scripts\activate
-   
-   # Activate on macOS/Linux
-   source venv/bin/activate
-   ```
-
-3. **Install requirements**
-   ```bash
-   # Install dependencies
-   pip install -r requirements.txt
-   
-   # Install noiseprotocol package in development mode
-   pip install -e .
-   ```
-
-   Or use the automated installer:
-   ```bash
-   python install.py
-   ```
-
-## How to Run
-
-The application has two main components: the server and clients (either command-line or web-based).
-
-### Starting the Server
-
-1. Open a terminal window and navigate to the implementation directory:
-   ```bash
-   cd noiseprotocol/Implementation
-   ```
-
-2. Start the server:
-   ```bash
-   python noise_chat_server.py
-   ```
-
-   This will start the server on default port 8000. You can specify a different port with:
-   ```bash
-   python noise_chat_server.py --port 9000
-   ```
-
-3. The server will display:
-   ```
-   Noise Protocol Chat Server started on 0.0.0.0:8000
-   Server commands: users, broadcast <message>, quit
-   >
-   ```
-
-4. You can use these server commands:
-   - `users` - Shows connected users
-   - `broadcast <message>` - Sends a message to all users
-   - `quit` - Shuts down the server
-
-### Using the Web Interface
-
-1. Open a new terminal window and navigate to the web UI directory:
-   ```bash
-   cd web_ui
-   ```
-
-2. Start the web server:
-   ```bash
-   python app.py
-   ```
-
-3. Open your browser and go to:
-   ```
-   http://localhost:5001
-   ```
-
-4. Connect to the chat server:
-   - Enter your username
-   - Enter the server address (localhost if running locally)
-   - Enter the server port (default: 8000)
-   - Click "Connect"
-
-5. You'll be connected to the main chat room where you can send and receive messages.
-
-### Using the Command-Line Client
-
-1. Open a new terminal window and navigate to the implementation directory:
-   ```bash
-   cd noiseprotocol/Implementation
-   ```
-
-2. Start the client:
-   ```bash
-   python noise_chat_client.py --username YourName
-   ```
-
-   Or connect to a specific server:
-   ```bash
-   python noise_chat_client.py --host server-address --port 8000 --username YourName
-   ```
-
-3. Use these client commands:
-   - `/nick <new-name>` - Change your username
-   - `/ping` - Test connection latency
-   - `/quit` - Disconnect and exit
-   - Type any other text to send a message
-
-## Web Interface Features
-
-### Chat Rooms
-
-The web interface allows you to create and join different chat rooms:
-
-- **Create Room**: Click "Create Room" in the sidebar, enter a room ID and name
-- **Join Room**: Click "Join" next to a room in the list
-- **Leave Room**: Click "Leave" in the room header
-- **View Members**: See who's in the current room
-
-### File Sharing
-
-You can securely share files with other users:
-
-1. Click the paperclip icon in the message input area
-2. Select a file from your device (up to 50MB)
-3. The file will be encrypted and sent to everyone in the current room
-4. Recipients can click the file link to download it
-
-### Security Testing
-
-You can verify the security of the Noise Protocol implementation:
-
-1. Connect to the server
-2. Click "Security Report" in the sidebar
-3. Click "Run Tests" to check:
-   - Handshake integrity
-   - Encryption correctness
-   - Replay attack protection
-   - Authentication verification
-
-### Performance Comparison
-
-You can compare the performance of different security protocols:
-
-1. Connect to the server
-2. Click "Performance Stats" in the sidebar
-3. Configure test parameters:
-   - Number of messages
-   - Message size
-   - Protocols to compare
-4. View results comparing:
-   - Handshake time
-   - Message latency
-   - Throughput (messages per second)
-   - CPU and memory usage
-
-## Technical Details
-
-### How the Noise Protocol Works in This Implementation
-
-My implementation uses the XX handshake pattern, which provides mutual authentication:
-
-1. **Handshake Phase**:
-   - The client initiates the connection with the server
-   - Both parties verify each other's identity
-   - They establish shared encryption keys
-
-2. **Transport Phase**:
-   - All messages are encrypted with ChaCha20-Poly1305
-   - Each message includes authentication to prevent tampering
-   - Message counters prevent replay attacks
-
-### File Structure
-
-```
-noiseprotocol/Implementation/
-├── noise_chat_server.py       # Server implementation
-├── noise_chat_client.py       # Command-line client
-├── noise_protocol_handler.py  # Core protocol implementation
-├── security_test_script.py    # Security verification tools
-└── performance_comparison.py  # Performance testing
-
-web_ui/
-├── app.py                     # Flask web application
-├── noise_web_adapter.py       # Protocol adapter for web
-├── static/                    # CSS, JavaScript files
-└── templates/                 # HTML templates
+```sh
+python3 install.py --dev
+.venv/bin/python run_local.py
 ```
 
-## Troubleshooting
+Open **http://localhost:5001**. Create an account, create a private room, and share its invitation link with another account. On Windows, use `.venv\Scripts\python.exe` instead. Detailed manual setup and port options: [LOCAL_SETUP.md](LOCAL_SETUP.md).
 
-### Connection Issues
+## What the application does
 
-- **Can't connect to server**: Make sure the server is running and ports match
-- **Web interface not loading**: Check that Flask server is running on port 5001
-- **Connection drops**: Check network connection and server status
+- A hands-on landing sandbox, a real local encryption/tamper experiment, and a persistent Explore Noise walkthrough that opens real workspace actions.
+- Filled matte message/file cards, beveled matte-glass room and sharing cards, softly translucent surfaces, rounded controls and keyboard-friendly message-text copying.
+- Public discussion rooms and private, browser-encrypted rooms with enforced membership and shared AES-256-GCM keys.
+- Locally generated QR invitations, camera scanning, QR image upload, manual links, room-key fingerprints, and recovery on another browser. Invitation keys live in URL fragments, stripped before authentication redirects.
+- Device-local search; protected room exports decrypt locally and never include room/file keys.
+- Markdown messages, contextual replies, reactions, edits/history, and owner-only deletion.
+- Per-room drafts, earlier history, local message search that opens the actual result, and retry-safe message delivery.
+- Room-authorized uploads/downloads, a searchable shared-file library, attachment integrity and encryption at rest.
+- Private Saved messages, linked to the current original and enforced room access.
+- Complete Markdown/JSON room exports, including attachment references and explicit snapshot/privacy scope.
+- A keyboard command menu (Cmd/Ctrl-K), direct message search (Cmd/Ctrl-Shift-K), shareable message links and draft-preserving Focus mode.
+- Profile/password settings, paired porcelain/copper and graphite/champagne themes, a custom smoked-blue/bronze Three.js sculpture, bounded Motion transitions, reduced motion/effects, larger reading text, high contrast, and phone layouts.
+- An installable web-app manifest/icons and opt-in public offline shell; private messages, files and account data are never service-worker cached. A separately passphrase-encrypted offline vault can retain selected recent conversations and an explicitly sent foreground outbox.
+- A single labelled workspace sidebar, bounded spring transitions, remembered file/lab preferences and complete paginated file discovery.
+- Executed security checks and measured Noise / TLS 1.3 / TLS 1.2 / plain TCP benchmarks, with methodology and CSV/JSON exports.
+- An encrypted Room Passport with local passphrase protection, preview, selected-key restoration and current-membership checks.
+- A shared room Decisions Board with message origins, assignment, due dates and revision-aware edits; members edit, only authors delete, and protected-room fields stay encrypted.
+- A Message Journey combining actual server/Noise-hop observations with local browser timings and explicitly self-reported browser decryption receipts.
+- Short-lived same-account device transfer with room selection, QR/link entry, full comparison-code checks, approval on both browsers and restoration review.
+- An opt-in offline vault limited to 10 rooms and the latest 100 messages each, 1/7/30-day expiry, local drafts/outbox and explicit reconnect/unlock/send. File bytes remain online.
+- Pause/resume/cancel for protected-room encrypted uploads up to 20 MiB, saved ciphertext staging, confirmed-chunk progress, final integrity checks and 24-hour server-stage expiry.
+- An Accessible Reader for loaded readable messages, keyboard previous/next navigation, adjustable spacing and explicit read-aloud using only browser-reported local voices.
+- English, Spanish, Hindi and Arabic interface dictionaries, local language preference and RTL support without automatic private-message translation. Uncovered editorial/server strings can fall back to English.
+- Opt-in generic notifications while the app is open, responsive/low-data polling and connection-error backoff; closed-app push is not enabled.
 
-### Common Problems
+See [the nine-feature clickthrough](docs/FEATURE_CLICKTHROUGH.md) for entry points, demonstrations and limits. Capability status is separate from recorded verification evidence; consult [VERIFICATION.md](docs/VERIFICATION.md) for completed checks.
 
-- **"ImportError"**: Make sure you installed the package with `pip install -e .`
-- **File upload errors**: Check that the upload directory exists and is writable
-- **Message not being received**: Ensure both users are in the same chat room
+## Architecture
 
-## Conclusion
+```mermaid
+flowchart LR
+  K[Account-separated browser key vault] --> B[React browser]
+  B -->|Protected rooms: AES-GCM ciphertext over HTTP locally / HTTPS publicly| F[Flask API and session authorization]
+  F -->|Noise XX encrypted frames| R[Loopback authenticated relay]
+  R -->|Verified acknowledgement| F
+  F --> D[(SQLite: ciphertext in protected rooms; plaintext in legacy/public rooms)]
+  F --> A[Encrypted attachment storage]
+```
 
-This project demonstrates how the Noise Protocol can be implemented in a real-world application to provide secure communication. The combination of command-line and web interfaces makes it accessible to different types of users, while the security testing and performance comparison tools help understand the benefits of the protocol.
+The relay acknowledges and validates payloads; it is not a distributed room broker. Flask commits one canonical message after acknowledgement, and room members read that history through the authorized API. Active polling defaults to two seconds, with a ten-second low-data option, error backoff and reduced hidden-tab behavior when alerts are enabled. There are no simulated measurements in the current web app.
+
+| Path | Responsibility |
+| --- | --- |
+| `frontend/src/` | React, Motion, Three.js, Radix, cmdk, local QR generation/scanning, Web Crypto/IndexedDB, self-hosted fonts, safe Markdown |
+| `web_ui/app.py` | Authentication, CSRF, sessions, room/file ACLs, input limits, rate limits, diagnostic jobs |
+| `web_ui/storage.py` | SQLite schema, lossless legacy migration/backups, authenticated attachment encryption |
+| `web_ui/transport.py` | Bundled standard Noise XX library, framing, pinned relay identity, delivery acknowledgement |
+| `web_ui/diagnostics.py` | Executed adversarial checks and real framed TCP experiments |
+| `noiseprotocol/noise/` | Bundled upstream Noise library with vector tests |
+| `tests/`, `frontend/tests/` | Backend, transport, diagnostics and isolated browser regression tests |
+
+The original command-line experiments in `noiseprotocol/Implementation/` remain for provenance; the hardened web application does not call their custom protocol, security report or benchmark implementation. They are not supported public entry points. Install their extra dependencies from `requirements-legacy.txt` only if studying them separately.
+
+## Verify changes
+
+Start with [the easy, step-by-step walkthrough](docs/START_HERE.md), or click **Explore Noise** inside the workspace for 28 short lessons with direct buttons and a way back to your place.
+
+For deeper manual acceptance checks, use [the 37-case test guide](docs/MANUAL_ACCEPTANCE.md), [blank result sheet](docs/MANUAL_TEST_RESULTS.csv), and [synthetic upload fixtures](docs/qa-fixtures/README.md). These manual results start as NOT RUN, separately from the recorded automated checks.
+
+```sh
+.venv/bin/python -m pytest tests noiseprotocol/tests -q
+cd frontend
+npm run check
+npm test
+npm run build
+npm audit
+```
+
+Browser tests launch an isolated temporary server and database. They do not modify preview accounts. Install browser binaries once with `npx playwright install chromium`. See [docs/VERIFICATION.md](docs/VERIFICATION.md) for recorded evidence, scope and remaining limitations.
+
+A complete self-guided tour is in [docs/CLICKTHROUGH.md](docs/CLICKTHROUGH.md); the sourced comparison is in [docs/CHAT_APP_COMPARISON.md](docs/CHAT_APP_COMPARISON.md). The current Prism changes and demo flow are documented in [docs/PRISM_GUIDE.md](docs/PRISM_GUIDE.md). The visual system is documented in [design-system/noise-chat/MASTER.md](design-system/noise-chat/MASTER.md). For a demonstration script and implementation/future-work status, see [docs/CAPSTONE_GUIDE.md](docs/CAPSTONE_GUIDE.md) and [docs/PRESENTATION_ROADMAP.md](docs/PRESENTATION_ROADMAP.md). The nine workspace additions are implemented with documented bounds; verified device identities and future-key rotation remain future security architecture.
+
+The earlier Studio redesign and researched open-source references are recorded in [docs/DESIGN_RESEARCH.md](docs/DESIGN_RESEARCH.md). Saved/export API scope is in [docs/PORTABILITY_API.md](docs/PORTABILITY_API.md). To install Noise, open the command menu and choose **Install Noise**, or use your browser's install/Add to Home Screen menu when supported. Live chat and files require a connection. Prepare the opt-in encrypted vault online to retain selected recent messages and queued work; reconnect, sign in, unlock and explicitly send the outbox.
+
+## Security and deployment
+
+Passwords are hashed; sessions are revocable; mutations require CSRF tokens. Message ownership uses immutable account IDs. File access requires current room membership. The service limits uploads to 20 MiB/file, 200 MiB/account and 2 GiB total. Scripts/fonts are self-hosted; raw message HTML and automatic external page previews are disabled. External message images require the viewer to opt in.
+
+Protected-room message/version/reaction/decision payloads and file bytes remain opaque to the server. Legacy/public message history remains plaintext, and legacy files use server-held at-rest keys. Shared room keys provide no forward secrecy, device identity verification, or cryptographic revocation; existing key holders can decrypt ciphertext they retain. A compromised origin can deliver JavaScript that accesses browser keys. Keys persist per account in this browser after logout; clearing site data removes them. Keep the original invitation securely: the server cannot recover lost keys. Deletion removes active content and attachment blobs, but backup retention is an operator responsibility. Email is optional and is not verified; automated account recovery is unavailable.
+
+Use the single-process WSGI configuration and HTTPS instructions in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) before exposing the app. This is a tested capstone implementation, not an independently audited messenger or a horizontally scalable service.
+
+Protocol reference: [Noise specification](https://noiseprotocol.org/noise.html). Source repository: [KrithikaReddyC/Noise_Protocol_Chat](https://github.com/KrithikaReddyC/Noise_Protocol_Chat), imported at `a39358591d7f32525cc0d9b957731bb29eff7b8e`.
