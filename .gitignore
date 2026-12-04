@@ -1,35 +1,41 @@
-# ── Python ───────────────────────────────────────────────
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
 .eggs/
 build/
 dist/
 *.egg
+.pytest_cache/
+.coverage
+htmlcov/
 
-# ── Virtual environments ─────────────────────────────────
-venv/
+# Environments and frontend build/test output
 .venv/
+venv/
 env/
 ENV/
+node_modules/
+playwright-report/
+test-results/
 
-# ── App runtime data (must never be committed) ───────────
-web_ui/users.db
-web_ui/chat_data.json
-web_ui/chat_data.json.tmp
+# Local accounts, conversations, attachments, secrets and QA artifacts
+.local/
+web_ui/users.db*
+web_ui/chat_data.json*
 web_ui/uploads/
-
-# ── Secrets / certificates (demo key — never commit) ─────
+.env
 noiseprotocol/Implementation/server.key
 noiseprotocol/Implementation/server.crt
 
-# ── OS / editor cruft ────────────────────────────────────
+# Editor/OS/logs
 .DS_Store
 Thumbs.db
 *.swp
 .idea/
 .vscode/
-
-# ── Logs ─────────────────────────────────────────────────
 *.log
+
+# Keep local browser captures and generated QA outputs off the public branch.
+/docs/evidence/*
+!/docs/evidence/README.md
