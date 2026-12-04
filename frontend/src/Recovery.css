@@ -1,0 +1,58 @@
+.recovery-dialog {
+  max-width: 740px;
+}
+.recovery-dialog h3 {
+  margin-top: 1.4rem;
+}
+.recovery-tabs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.recovery-rooms {
+  max-height: 240px;
+  overflow: auto;
+  margin: 1rem 0;
+}
+.recovery-room {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.recovery-room input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.recovery-room span {
+  min-width: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.recovery-room code {
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.recovery-room small {
+  color: var(--text-muted);
+}
+.recovery-sas {
+  display: block;
+  text-align: center;
+  font-family: monospace;
+  font-size: clamp(1rem, 4vw, 1.7rem);
+  letter-spacing: 0.12em;
+  padding: 1.2rem 0.4rem;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+}
+.recovery-preview {
+  border-top: 1px solid var(--border);
+  margin-top: 1.2rem;
+}
+.recovery-dialog .field {
+  margin: 1rem 0;
+}
